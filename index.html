@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Sou Leve — E-book grátis: Emagreça sem passar fome</title>
+  <meta name="description" content="Baixe o e-book gratuito Sou Leve e descubra 3 hábitos simples para emagrecer sem passar fome. Dicas práticas, alimentos que aceleram o metabolismo e uma rotina fácil de seguir." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+  <!-- Bootstrap icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap core CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand-deep:#1b5e20;
+      --brand:#2e7d32;
+      --brand-light:#66bb6a;
+      --brand-verylight:#e8f5e9;
+    }
+    body { font-family: 'Lato', sans-serif; }
+    .btn-primary{ background-color:var(--brand); border-color:var(--brand); }
+    .btn-primary:hover{ background-color:var(--brand-deep); border-color:var(--brand-deep); }
+    .masthead { position: relative; background: url('assets/img/hero-nature.jpg') center/cover no-repeat; padding: 7rem 0; }
+    .masthead::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+    .masthead .content { position: relative; z-index: 1; }
+    .features-icons{ background:var(--brand-verylight); }
+    .features-icons .features-icons-icon { height: 7rem; }
+    .call-to-action { background: linear-gradient(135deg, var(--brand) 0%, var(--brand-deep) 100%); padding: 4rem 0; }
+    .footer { background:#f8f9fa; }
+
+    /* Timer verde */
+    .promo-timer {
+      background-color: #2e7d32;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.5rem 0;
+      font-size: 1rem;
+    }
+    .promo-timer i { font-size: 1.4rem; }
+    .countdown {
+      font-size: 1.4rem;
+      font-family: monospace;
+      background: #fff;
+      color: #2e7d32;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    /* Mensagens dos forms */
+    .lead-msg.ok { color:#0a7c2e; }
+    .lead-msg.err { color:#b00020; }
+
+    /* Âncora do CTA não ficar coberta pela navbar */
+    #signup { scroll-margin-top: 80px; }
+
+    /* --- Prova social (toast) --- */
+    .social-proof {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #fff;
+      color: #333;
+      border-radius: 8px;
+      padding: 12px 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.15);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: all .4s ease;
+      z-index: 9999;
+    }
+    .social-proof.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .social-proof img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cronômetro estilizado -->
+  <div class="promo-timer">
+  <div class="container d-flex justify-content-center align-items-center gap-3">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-stopwatch-fill me-2"></i>
+      <div>
+        <strong>Oferta Especial</strong><br>
+        <small>Essa promoção encerrará em:</small>
+      </div>
+    </div>
+    <div id="countdown" class="countdown">00:00:00</div>
+  </div>
+</div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-light bg-light sticky-top">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="img/souleve.png" alt="Sou Leve" width="40" height="40" class="me-2">
+      <span>Sou Leve</span>
+    </a>
+    <a class="btn btn-primary" href="#signup">Baixar E-book Grátis</a>
+  </div>
+</nav>
+
+  <!-- Hero -->
+  <header class="masthead text-white">
+    <div class="container position-relative content">
+      <div class="row justify-content-center">
+        <div class="col-xl-7 text-center">
+          <h1 class="mb-3">Emagreça sem passar fome com nosso Guia gratuito</h1>
+          <p class="lead mb-4">Descubra como <strong>mulheres reais</strong> estão perdendo <strong>peso</strong> com saúde usando estratégias simples e eficazes. Ganhe seu <strong>E-Book grátis</strong> agora mesmo!</p>
+
+          <!-- ====== FORMULÁRIO COMPACTO (TOPO) - AJAX ====== -->
+          <form class="lead-form bg-white text-dark rounded-3 p-3 p-sm-4 shadow-sm mt-3"
+                data-action="https://0a706dad.sibforms.com/serve/MUIFACfTJk7C-g-T3E9ETMLH6Rm6sdB0S2AgXzCU3fSZ3tbyxuL2VzD_DMndlZv-I9KT7zJADoOHHsZwFc-XQ_XrO_6_WJL78hGqbHhULxwwopXfWUafedglnkB-nnAKfKnVdmpPSEoifSWwOEf6iH9WhsqZ_g_JuXIq9QyTff1s2hjkBQ2qSzhjSzCfMkf3zly-pM7ZCr020GF1" novalidate>
+            <div class="input-group">
+              <input type="email" class="form-control form-control-lg" name="EMAIL"
+                     placeholder="Digite seu e-mail" required autocomplete="email" inputmode="email">
+              <!-- honeypot -->
+              <input type="text" name="email_address_check" class="d-none" tabindex="-1" autocomplete="off">
+              <input type="hidden" name="locale" value="pt">
+              <button class="btn btn-primary btn-lg" type="submit">Quero meu E-Book</button>
+            </div>
+            <small class="text-muted d-block mt-2">Você receberá o E-Book no seu e-mail.</small>
+            <div class="lead-msg mt-2 small"></div>
+          </form>
+          <!-- ====== /FORMULÁRIO COMPACTO ====== -->
+
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Benefícios -->
+  <section class="features-icons bg-light text-center py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4"><div class="features-icons-icon d-flex"><i class="bi-fire m-auto text-primary"></i></div><h3>Queime gordura naturalmente</h3><p class="lead mb-0">Acelere seu metabolismo com hábitos simples.</p></div>
+        <div class="col-lg-4"><div class="features-icons-icon d-flex"><i class="bi-egg-fried m-auto text-primary"></i></div><h3>Alimentação descomplicada</h3><p class="lead mb-0">Receitas práticas com ingredientes de verdade.</p></div>
+        <div class="col-lg-4"><div class="features-icons-icon d-flex"><i class="bi-calendar-check m-auto text-primary"></i></div><h3>Rotina sustentável</h3><p class="lead mb-0">Plano leve que cabe no seu dia a dia.</p></div>
+      </div>
+    </div>
+  </section>
+
+<!-- Depoimentos -->
+  <section class="testimonials text-center bg-light py-5" style="background:var(--brand-verylight)">
+    <div class="container">
+      <h2 class="mb-5">Elas já começaram e aprovaram</h2>
+      <div class="row">
+        <div class="col-lg-4">
+          <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+            <img src="img/provasocial1.png" alt="Aluna caminhando ao ar livre" loading="lazy" />
+            <h5>Mariana P.</h5>
+            <p class="fw-light mb-0">“Perdi 3,2 kg em 21 dias sem passar fome. O plano é realista.”</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="testimonial-item mx-auto mb-5 mb-lg-0">
+            <img src="img/provasocial2.png" alt="Aluna caminhando ao ar livre" loading="lazy" />
+            <h5>Fernanda S.</h5>
+            <p class="fw-light mb-0">“As combinações de alimentos fizeram toda a diferença pra mim.”</p>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="testimonial-item mx-auto mb-0 mb-lg-0">
+            <img src="img/provasocial3.png" alt="Aluna caminhando ao ar livre" loading="lazy" />
+            <h5>Sarah W.</h5>
+            <p class="fw-light mb-0">“Simples de seguir. Recomendo!”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA com segundo formulário compacto -->
+  <section class="call-to-action text-white text-center" id="signup">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-7">
+          <h2 class="mb-4">Garanta seu E-Book gratuito</h2>
+
+          <!-- ====== FORMULÁRIO COMPACTO (FINAL) - AJAX ====== -->
+          <form class="lead-form bg-white text-dark rounded-3 p-3 p-sm-4 shadow-sm"
+                data-action="https://0a706dad.sibforms.com/serve/MUIFACfTJk7C-g-T3E9ETMLH6Rm6sdB0S2AgXzCU3fSZ3tbyxuL2VzD_DMndlZv-I9KT7zJADoOHHsZwFc-XQ_XrO_6_WJL78hGqbHhULxwwopXfWUafedglnkB-nnAKfKnVdmpPSEoifSWwOEf6iH9WhsqZ_g_JuXIq9QyTff1s2hjkBQ2qSzhjSzCfMkf3zly-pM7ZCr020GF1" novalidate>
+            <div class="input-group">
+              <input type="email" class="form-control form-control-lg" name="EMAIL"
+                     placeholder="Digite seu e-mail" required autocomplete="email" inputmode="email">
+              <!-- honeypot -->
+              <input type="text" name="email_address_check" class="d-none" tabindex="-1" autocomplete="off">
+              <input type="hidden" name="locale" value="pt">
+              <button class="btn btn-primary btn-lg" type="submit">Quero meu E-Book</button>
+            </div>
+            <small class="text-muted d-block mt-2">Você receberá o E-Book no seu e-mail.</small>
+            <div class="lead-msg mt-2 small"></div>
+          </form>
+          <!-- ====== /FORMULÁRIO COMPACTO ====== -->
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-3">
+    <p class="text-muted small mb-0">© <span id="year"></span> Sou Leve. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Notificação Prova Social -->
+  <div id="social-proof" class="social-proof">
+    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Usuário">
+    <span><strong>Ana</strong> acabou de baixar o E-Book 🎉</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Ano no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Timer regressivo (15 min)
+    function startCountdown(durationSeconds) {
+      let remaining = durationSeconds;
+      const display = document.getElementById("countdown");
+      let timer;
+      function update() {
+        const h = String(Math.floor(remaining / 3600)).padStart(2,"0");
+        const m = String(Math.floor((remaining % 3600) / 60)).padStart(2,"0");
+        const s = String(remaining % 60).padStart(2,"0");
+        display.textContent = `${h}:${m}:${s}`;
+        if (remaining > 0) remaining--;
+        else clearInterval(timer);
+      }
+      update();
+      timer = setInterval(update, 1000);
+    }
+    startCountdown(15*60);
+
+    // Envio AJAX para todos os forms .lead-form
+    (function(){
+      const forms = document.querySelectorAll('.lead-form');
+      forms.forEach(form => {
+        const msg = form.querySelector('.lead-msg');
+        const ACTION = form.dataset.action;
+        let sending = false;
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (sending) return;
+          sending = true;
+          msg.className = 'lead-msg small';
+          msg.textContent = 'Enviando...';
+          if (!form.reportValidity()) { msg.textContent = 'Verifique seu e-mail.'; sending = false; return; }
+          const btn = form.querySelector('button[type="submit"]');
+          if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
+          try {
+            const fd = new FormData(form);
+            await fetch(ACTION, { method: 'POST', body: fd, mode: 'no-cors' });
+            msg.classList.add('ok');
+            msg.textContent = 'Pronto! Confira seu e-mail 📩';
+            form.reset();
+          } catch (err) {
+            msg.classList.add('err');
+            msg.textContent = 'Ops! Não foi possível enviar agora. Tente novamente.';
+          } finally {
+            if (btn) { btn.disabled = false; btn.textContent = 'Quero meu e-book'; }
+            sending = false;
+          }
+        });
+      });
+    })();
+
+    // Prova Social fake
+    (function(){
+      const names = ["Ana", "Carla", "Mariana", "Fernanda", "Patrícia", "Luiza", "Juliana", "Joana", "Martina"];
+      const proofBox = document.getElementById("social-proof");
+      const imgEl = proofBox.querySelector("img");
+      function showProof() {
+        const name = names[Math.floor(Math.random() * names.length)];
+    // Gera uma imagem aleatória de mulher
+        const randomNum = Math.floor(Math.random() * 90); // 0 até 89
+        imgEl.src = `https://randomuser.me/api/portraits/women/${randomNum}.jpg`;
+        proofBox.querySelector("span").innerHTML = `<strong>${name} </strong> acabou de baixar o E-Book 🎉`;
+        proofBox.classList.add("show");
+        setTimeout(() => proofBox.classList.remove("show"), 4000);
+      }
+      setInterval(showProof, 25000);
+      setTimeout(showProof, 5000);
+    })();
+  </script>
+</body>
+</html>
